@@ -55,6 +55,19 @@ npm run build
 npm run preview
 ```
 
+## Deploy On Netlify
+
+This project is already prepared for Netlify with `netlify.toml`.
+
+1. Push the repository to GitHub if it is not already pushed.
+2. In Netlify, choose "Add new site" and connect the GitHub repository.
+3. Use these build settings:
+  - Build command: `npm run build`
+  - Publish directory: `dist`
+4. Deploy the site.
+
+The redirect in `netlify.toml` ensures React Router routes like `/about` and `/services` keep working on page refresh.
+
 ## Folder Structure
 
 ```text
