@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", sans-serif;
+  
+  /* Theme tokens mapped to CSS variables for dynamic Dark/Light switches */
+  --color-bg-base: var(--bg-color);
+  --color-text-base: var(--text-color);
+  --color-text-muted: var(--text-muted-color);
+  --color-border-base: var(--border-color);
+  --color-card-base: var(--card-bg);
+  --color-card-border: var(--card-border-color);
+  --color-spotlight: var(--spotlight-color);
+  --color-accent-glow: var(--accent-glow-color);
+
+  /* Constant brand colors */
+  --color-primary: #10b981;
+  --color-primary-dark: #059669;
+  --color-secondary: #1e40af;
+  --color-dark: #0f172a;
+  --color-off-white: #f8fafc;
+
+  /* Custom animations */
+  --animate-shimmer: shimmer 1.5s infinite linear;
+  --animate-floating-slow: floating 5s ease-in-out infinite;
+  --animate-floating-fast: floating 3s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 3s infinite;
+  --animate-scroll-left: scroll-left 40s linear infinite;
+
+  @keyframes shimmer {
+    to { transform: translateX(100%); }
+  }
+  @keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 30px rgba(16, 185, 129, 0.2); }
+    50% { box-shadow: 0 0 60px rgba(16, 185, 129, 0.5); }
+  }
+  @keyframes scroll-left {
+    to { transform: translateX(-50%); }
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   THEME STYLING DEFINITIONS (Light Mode & Dark Mode Defaults)
+   ────────────────────────────────────────────────────────────── */
+:root {
+  --bg-color: #f8fafc; /* off-white base */
+  --text-color: #0f172a; /* slate-900 dark text */
+  --text-muted-color: #334155; /* stronger readable muted text */
+  --border-color: #e2e8f0; /* slate-200 border */
+  --card-bg: #ffffff; /* white cards */
+  --card-border-color: rgba(15, 23, 42, 0.05); /* very soft dark border */
+  --spotlight-color: rgba(16, 185, 129, 0.08); /* faint green light */
+  --accent-glow-color: rgba(16, 185, 129, 0.1);
+  color-scheme: light;
+}
+
+/* Premium Dark Mode by default or when .dark class is added to html/body */
+.dark {
+  --bg-color: #0b0f19; /* dark slate/charcoal */
+  --text-color: #f8fafc; /* light grey text */
+  --text-muted-color: #cbd5e1; /* accessible muted text in dark mode */
+  --border-color: #1e293b; /* dark slate-800 border */
+  --card-bg: #111827; /* dark grey card */
+  --card-border-color: rgba(255, 255, 255, 0.03); /* very soft light border */
+  --spotlight-color: rgba(16, 185, 129, 0.05); /* radial light */
+  --accent-glow-color: rgba(16, 185, 129, 0.15);
+  color-scheme: dark;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   BASE ELEMENTS
+   ────────────────────────────────────────────────────────────── */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Outfit', sans-serif;
+  transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-x: hidden;
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   CUSTOM UTILITY CLASSES
+   ────────────────────────────────────────────────────────────── */
+
+/* Glassmorphic Navigation Menu */
+.glass-nav {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+  transition: all 0.3s ease;
+}
+
+.dark .glass-nav {
+  background: rgba(17, 24, 39, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Testimonial Infinite Marquee Slider */
+.marquee-wrapper {
+  z-index: 10;
+  width: 100%;
+  padding: 40px 0;
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 10% 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10% 90%, transparent);
+}
+
+.marquee-content {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  width: max-content;
+  animation: var(--animate-scroll-left);
+}
+
+.marquee-wrapper:hover .marquee-content {
+  animation-play-state: paused;
+}
+
+.testimonial-card {
+  white-space: normal;
+  text-align: left;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 1.5rem;
+  flex-shrink: 0;
+  width: 400px;
+  padding: 32px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  border-color: #10b981;
+  box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.1);
+}
+
+.dark .testimonial-card {
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+  .testimonial-card {
+    width: 300px;
+    padding: 24px;
+  }
+}
+
+/* Spotlight Glowing Hover Cards */
+.spotlight-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              box-shadow 0.4s ease, 
+              border-color 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card:before {
+  content: "";
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+    var(--color-spotlight),
+    transparent 40%
+  );
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  position: absolute;
+  inset: 0;
+}
+
+.spotlight-card:hover:before {
+  opacity: 1;
+}
+
+.spotlight-card:hover {
+  border-color: #10b981;
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -5px rgba(16, 185, 129, 0.08);
+}
+
+.spotlight-card > * {
+  z-index: 1;
+  position: relative;
+}
+
+/* 3D Flip Card Styles */
+.flip-inner {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  border-radius: 1.5rem;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+/* Flipped state */
+.is-flipped {
+  transform: rotateY(180deg);
+}
+
+/* ──────────────────────────────────────────────────────────────
+   REVEAL ELEMENTS & INTERSECTION OBSERVER transitions
+   ────────────────────────────────────────────────────────────── */
+.reveal-elem {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), 
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(24px);
+}
+
+.reveal-elem.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
