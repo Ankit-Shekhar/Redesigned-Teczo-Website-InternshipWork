@@ -102,7 +102,9 @@ src/
 
 ## Audit Notes
 
-Detailed website audit findings are documented in `docs/teczosoftwares-audit.md`.
+Detailed website audit findings are documented in [docs/teczosoftwares-audit.md](docs/teczosoftwares-audit.md).
+
+Full project documentation, including design and SEO comparison notes, is available in [docs/project-documentation.md](docs/project-documentation.md).
 
 ## Next Milestones
 
